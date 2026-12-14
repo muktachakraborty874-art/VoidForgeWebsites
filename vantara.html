@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-tier="ultra">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTARA | Earth &amp; Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2b7bff;--purple:#9b4dff;--cyan:#19e6ff;--ink:#e9f1ff;--mute:#9fb3d9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--ink);font-family:'Rajdhani',system-ui,sans-serif;overflow-x:hidden;min-height:100%}
+body{-webkit-tap-highlight-color:transparent}
+html.fine,html.fine *{cursor:none!important}
+
+/* ---------- Background: stars, nebula, galaxy clouds ---------- */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-4}
+.nebula,.cloud{position:fixed;border-radius:50%;pointer-events:none;z-index:-3;filter:blur(70px);will-change:transform}
+.n1{width:60vmax;height:60vmax;left:-15vmax;top:-10vmax;background:radial-gradient(circle,rgba(90,40,255,.5),transparent 65%);animation:drift1 40s ease-in-out infinite alternate}
+.n2{width:55vmax;height:55vmax;right:-15vmax;bottom:-15vmax;background:radial-gradient(circle,rgba(0,170,255,.42),transparent 65%);animation:drift2 50s ease-in-out infinite alternate}
+.n3{width:40vmax;height:40vmax;left:35%;top:30%;background:radial-gradient(circle,rgba(190,60,255,.3),transparent 65%);animation:drift1 60s ease-in-out infinite alternate-reverse}
+.cloud{width:90vmax;height:28vmax;border-radius:50%;z-index:-3;background:radial-gradient(ellipse,rgba(120,150,255,.18),transparent 70%);animation:cloud 90s linear infinite}
+.c2{top:55%;animation-duration:140s;animation-direction:reverse;background:radial-gradient(ellipse,rgba(25,230,255,.14),transparent 70%)}
+@keyframes drift1{to{transform:translate(12vmax,8vmax) scale(1.3) rotate(25deg)}}
+@keyframes drift2{to{transform:translate(-10vmax,-9vmax) scale(1.25) rotate(-20deg)}}
+@keyframes cloud{from{transform:translateX(-80vw) rotate(-8deg)}to{transform:translateX(100vw) rotate(-8deg)}}
+html[data-tier=low] .nebula,html[data-tier=low] .cloud{filter:blur(40px);animation:none}
+html[data-tier=low] .n3,html[data-tier=low] .c2{display:none}
+html[data-tier=mid] .n3{display:none}
+
+/* ---------- Layout / pages ---------- */
+#app{position:relative;min-height:100vh}
+.page{display:none;min-height:100vh;flex-direction:column;align-items:center;padding:clamp(20px,4vw,48px) 5vw 40px;text-align:center;gap:clamp(18px,3vw,34px)}
+.page.active{display:flex;animation:arrive .9s cubic-bezier(.15,.9,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:scale(.3);filter:blur(20px) brightness(3)}to{opacity:1;transform:none;filter:none}}
+.brand{font:800 clamp(.8rem,2.2vw,1.1rem)/1 Orbitron,sans-serif;letter-spacing:.5em;color:var(--cyan);text-shadow:0 0 14px var(--cyan)}
+h1{font:800 clamp(2.2rem,9vw,6rem)/1 Orbitron,sans-serif;letter-spacing:.06em;
+ background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple),var(--cyan));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 22px rgba(80,120,255,.7));animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.desc{max-width:680px;font-size:clamp(1.05rem,2.4vw,1.4rem);line-height:1.6;color:var(--mute)}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4vw;width:100%}
+
+/* ---------- Page 1: 3D rotating Earth ---------- */
+.earth-wrap{position:relative;width:min(70vw,52vh,440px);aspect-ratio:1;animation:bob 8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.earth{position:absolute;inset:0;border-radius:50%;
+ background:url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=80") 0 50%/220% 100% repeat-x,#0a2a66;
+ animation:rotate 70s linear infinite;
+ box-shadow:inset -3.5vmin -1.5vmin 7vmin rgba(0,0,10,.95),inset 1vmin 0 4vmin rgba(90,170,255,.55),0 0 6vmin rgba(43,123,255,.7),0 0 16vmin rgba(155,77,255,.35)}
+@keyframes rotate{to{background-position:220% 50%}}
+.earth::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.35),transparent 38%)}
+.atmo{position:absolute;inset:-5%;border-radius:50%;border:2px solid rgba(25,230,255,.35);box-shadow:0 0 5vmin rgba(25,230,255,.5),inset 0 0 5vmin rgba(43,123,255,.4);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(1.03)}}
+
+/* ---------- Page 2: Solar system ---------- */
+.solar{position:relative;width:min(94vw,66vh,680px);aspect-ratio:1}
+.sun{position:absolute;top:50%;left:50%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffb300 55%,#ff5a00);box-shadow:0 0 30px 10px rgba(255,170,0,.8),0 0 90px 30px rgba(255,90,0,.5);animation:sunp 3s ease-in-out infinite}
+@keyframes sunp{50%{transform:scale(1.08)}}
+.orbit{position:absolute;top:50%;left:50%;width:var(--d);aspect-ratio:1;margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;border:1px solid rgba(120,160,255,.22);animation:orb var(--t) linear infinite}
+@keyframes orb{to{transform:rotate(360deg)}}
+.planet{position:absolute;top:0;left:50%;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:var(--c);box-shadow:inset -.3vmin -.2vmin .6vmin rgba(0,0,0,.7),0 0 1.2vmin var(--c)}
+.ring{position:absolute;inset:-35% -70%;border:.35vmin solid rgba(220,190,130,.7);border-radius:50%;transform:rotate(-20deg) scaleY(.3)}
+
+/* ---------- Page 3: Black hole + Galaxy ---------- */
+.bh{position:relative;width:min(80vw,44vh,360px);aspect-ratio:1;perspective:900px}
+.disk{position:absolute;inset:-18%;transform:rotateX(72deg)}
+.disk i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff7a00,#ffe27a,#fff,#19e6ff,#9b4dff,#ff2bd6,#ff7a00);
+ -webkit-mask:radial-gradient(circle,transparent 36%,#000 40%,#000 66%,transparent 70%);mask:radial-gradient(circle,transparent 36%,#000 40%,#000 66%,transparent 70%);animation:orb 5s linear infinite;filter:blur(2px)}
+.lens{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(#9b4dff,#19e6ff,#fff,#2b7bff,#9b4dff);
+ -webkit-mask:radial-gradient(circle,transparent 60%,#000 64%,#000 70%,transparent 76%);mask:radial-gradient(circle,transparent 60%,#000 64%,#000 70%,transparent 76%);filter:blur(4px);animation:orb 9s linear infinite reverse;opacity:.85}
+.hole{position:absolute;inset:26%;border-radius:50%;background:#000;box-shadow:0 0 5vmin 1vmin #000,0 0 3vmin rgba(155,77,255,.9)}
+.galaxy{position:relative;width:min(80vw,44vh,360px);aspect-ratio:1;border-radius:50%;animation:orb 90s linear infinite;
+ background:radial-gradient(circle,#fff 0,#ffe9b0 6%,rgba(155,77,255,.5) 18%,transparent 62%),repeating-conic-gradient(from 0deg,rgba(43,123,255,.75) 0 14deg,transparent 14deg 40deg);
+ -webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.7) 40%,transparent 70%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.7) 40%,transparent 70%);filter:blur(1.5px) saturate(1.5);transform:rotate(0) scaleY(.85)}
+
+/* ---------- Photos ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(12px,2vw,24px);width:min(1000px,100%)}
+.gallery figure{overflow:hidden;border-radius:16px;border:1px solid rgba(120,160,255,.3);box-shadow:0 0 28px rgba(43,123,255,.35);transition:transform .5s,box-shadow .5s}
+.gallery figure:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 0 44px rgba(155,77,255,.7)}
+.gallery img{width:100%;height:clamp(140px,22vw,210px);object-fit:cover;display:block;transition:transform .8s}
+.gallery figure:hover img{transform:scale(1.15)}
+
+/* ---------- Next button ---------- */
+.next{margin-top:auto;padding:clamp(14px,2.4vw,20px) clamp(22px,5vw,46px);font:800 clamp(.72rem,2.4vw,1rem) Orbitron,sans-serif;letter-spacing:.12em;color:#fff;border:2px solid var(--cyan);border-radius:999px;
+ background:linear-gradient(90deg,rgba(43,123,255,.35),rgba(155,77,255,.35));box-shadow:0 0 22px var(--cyan),inset 0 0 18px rgba(25,230,255,.4);transition:transform .25s,box-shadow .25s;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 44px var(--purple),inset 0 0 26px rgba(155,77,255,.6);border-color:var(--purple)}}
+.next:hover{transform:scale(1.08)}
+
+/* ---------- Aggressive transition ---------- */
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9000}
+#app.warp .page.active{animation:zoom .5s cubic-bezier(.7,0,1,.4) forwards}
+@keyframes zoom{to{transform:scale(5);filter:blur(14px) brightness(2.5);opacity:.4}}
+body.shake{animation:shake .5s linear}
+@keyframes shake{10%{transform:translate(-14px,8px)}20%{transform:translate(16px,-10px)}30%{transform:translate(-18px,-6px)}40%{transform:translate(12px,12px)}50%{transform:translate(-10px,-14px)}60%{transform:translate(14px,6px)}70%{transform:translate(-8px,10px)}80%{transform:translate(6px,-8px)}90%{transform:translate(-3px,3px)}}
+body.shake #flash{animation:flash .5s ease-in forwards}
+@keyframes flash{0%{opacity:0}60%{opacity:.2}85%{opacity:1}100%{opacity:1}}
+#flash.out{animation:fout .7s ease-out forwards!important}
+@keyframes fout{from{opacity:1}to{opacity:0}}
+
+/* ---------- Cursor + touch effects ---------- */
+#dot,#halo{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;display:none;transform:translate(-50%,-50%)}
+html.fine #dot,html.fine #halo{display:block}
+#dot{width:10px;height:10px;background:#fff;box-shadow:0 0 12px 4px var(--cyan),0 0 26px 8px var(--purple)}
+#halo{width:42px;height:42px;border:2px solid var(--blue);box-shadow:0 0 18px var(--blue),0 0 30px var(--purple),inset 0 0 14px var(--purple);transition:width .25s,height .25s}
+#halo.big{width:70px;height:70px;border-color:var(--cyan)}
+.rip{position:fixed;z-index:9998;pointer-events:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--cyan);box-shadow:0 0 16px var(--purple);transform:translate(-50%,-50%);animation:rip .8s ease-out forwards}
+@keyframes rip{to{width:170px;height:170px;opacity:0;border-color:var(--purple)}}
+.star{position:fixed;z-index:9998;pointer-events:none;font-size:18px;color:#fff;text-shadow:0 0 10px var(--cyan),0 0 18px var(--purple);animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(240deg) scale(.2);opacity:0}}
+#badge{position:fixed;left:10px;bottom:8px;font:600 .7rem Orbitron,sans-serif;letter-spacing:.15em;color:rgba(160,190,255,.6);z-index:5}
+
+/* low-power tuning */
+html[data-tier=low] .atmo,html[data-tier=low] .earth-wrap{animation:none}
+html[data-tier=low] .disk i,html[data-tier=low] .lens{filter:none}
+@media (prefers-reduced-motion:reduce){.earth,.orbit,.disk i,.lens,.galaxy,.nebula,.cloud{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+<div class="cloud"></div><div class="cloud c2"></div>
+<div id="flash"></div><div id="dot"></div><div id="halo"></div>
+
+<div id="app">
+ <!-- PAGE 1 -->
+ <section class="page active" id="p1">
+  <div class="brand">VANTARA</div>
+  <h1>EARTH</h1>
+  <div class="stage"><div class="earth-wrap"><div class="atmo"></div><div class="earth"></div></div></div>
+  <p class="desc">Our home is the only known world with oceans, weather and life. It is a blue marble 12,742 km wide, spinning once a day while it circles the Sun at about 107,000 km/h.</p>
+  <div class="gallery">
+   <figure><img loading="lazy" alt="Earth seen from space" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=75"></figure>
+   <figure><img loading="lazy" alt="Earth city lights at night" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=75"></figure>
+   <figure><img loading="lazy" alt="Milky Way over Earth" src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=75"></figure>
+  </div>
+  <button class="next" data-go="p2">NEXT PAGE - SOLAR SYSTEM →</button>
+ </section>
+
+ <!-- PAGE 2 -->
+ <section class="page" id="p2">
+  <div class="brand">VANTARA</div>
+  <h1>SOLAR SYSTEM</h1>
+  <div class="stage"><div class="solar">
+   <div class="sun"></div>
+   <div class="orbit" style="--d:26%;--t:8s"><div class="planet" style="--s:1.1vmin;--c:#b8b0a6"></div></div>
+   <div class="orbit" style="--d:36%;--t:14s"><div class="planet" style="--s:1.6vmin;--c:#e8b86a"></div></div>
+   <div class="orbit" style="--d:47%;--t:20s"><div class="planet" style="--s:1.8vmin;--c:#2b7bff"></div></div>
+   <div class="orbit" style="--d:57%;--t:28s"><div class="planet" style="--s:1.4vmin;--c:#e2542b"></div></div>
+   <div class="orbit" style="--d:70%;--t:45s"><div class="planet" style="--s:3.6vmin;--c:#d9a066"></div></div>
+   <div class="orbit" style="--d:83%;--t:60s"><div class="planet" style="--s:3vmin;--c:#e6cf94"><i class="ring"></i></div></div>
+   <div class="orbit" style="--d:93%;--t:80s"><div class="planet" style="--s:2.2vmin;--c:#6fe6ff"></div></div>
+   <div class="orbit" style="--d:100%;--t:110s"><div class="planet" style="--s:2.2vmin;--c:#4a6dff"></div></div>
+  </div></div>
+  <p class="desc">One star, eight planets and countless moons. Rocky Mercury to Mars sit close to the Sun, while gas and ice giants Jupiter to Neptune travel far out in the cold.</p>
+  <div class="gallery">
+   <figure><img loading="lazy" alt="Deep space nebula" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=75"></figure>
+   <figure><img loading="lazy" alt="Starry sky" src="https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?auto=format&fit=crop&w=700&q=75"></figure>
+  </div>
+  <button class="next" data-go="p3">NEXT PAGE - DEEP UNIVERSE →</button>
+ </section>
+
+ <!-- PAGE 3 -->
+ <section class="page" id="p3">
+  <div class="brand">VANTARA</div>
+  <h1>DEEP UNIVERSE</h1>
+  <div class="stage">
+   <div class="bh"><div class="lens"></div><div class="disk"><i></i></div><div class="hole"></div></div>
+   <div class="galaxy"></div>
+  </div>
+  <p class="desc">Beyond our Sun lie hundreds of billions of galaxies. At the heart of many sits a black hole, a place where gravity is so strong that not even light can escape.</p>
+  <div class="gallery">
+   <figure><img loading="lazy" alt="Spiral galaxy" src="https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=700&q=75"></figure>
+   <figure><img loading="lazy" alt="Cosmic nebula clouds" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=75"></figure>
+   <figure><img loading="lazy" alt="Milky Way core" src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=75"></figure>
+  </div>
+  <button class="next" data-go="p1">BACK TO EARTH →</button>
+ </section>
+</div>
+<div id="badge"></div>
+
+<script>
+/* ===== Auto device detection → graphics tier ===== */
+(function(){
+  const ua=navigator.userAgent, touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+  const w=innerWidth, ipad=/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  let tier='ultra';
+  if(/iPhone|iPod|Android.+Mobile|Mobi/i.test(ua)||(touch&&w<700)) tier='low';
+  else if(ipad||(/Android/i.test(ua))||(touch&&w<1100)) tier='mid';
+  if(tier==='ultra'&&((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))) tier='mid';
+  document.documentElement.dataset.tier=tier;
+  document.getElementById('badge').textContent='GRAPHICS: AUTO · '+{low:'LOW',mid:'MEDIUM',ultra:'ULTRA'}[tier];
+  window.TIER=tier;
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches) document.documentElement.classList.add('fine');
+})();
+
+/* ===== Starfield, twinkling particles, shooting stars ===== */
+(function(){
+  const cv=document.getElementById('sky'),c=cv.getContext('2d');
+  const cfg={low:{n:70,p:0,s:0,dpr:1},mid:{n:160,p:25,s:.004,dpr:1.5},ultra:{n:330,p:70,s:.01,dpr:2}}[TIER];
+  let W,H,stars,parts,shoots=[];
+  const cols=['#ffffff','#9ec5ff','#c9a6ff','#7ff3ff'];
+  function size(){const d=Math.min(devicePixelRatio||1,cfg.dpr);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+    stars=Array.from({length:cfg.n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,v:Math.random()*.25+.03,t:Math.random()*7,c:cols[Math.random()*4|0]}));
+    parts=Array.from({length:cfg.p},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+1,t:Math.random()*7,s:Math.random()*.04+.01,c:cols[1+(Math.random()*3|0)]}))}
+  size();addEventListener('resize',size);
+  (function loop(){
+    c.clearRect(0,0,W,H);
+    for(const s of stars){s.y+=s.v;if(s.y>H){s.y=0;s.x=Math.random()*W}s.t+=.03;
+      c.globalAlpha=.35+.65*Math.abs(Math.sin(s.t));c.fillStyle=s.c;c.beginPath();c.arc(s.x,s.y,s.r,0,6.3);c.fill()}
+    for(const p of parts){p.t+=p.s;const a=Math.max(0,Math.sin(p.t));c.globalAlpha=a;c.shadowBlur=14;c.shadowColor=p.c;c.fillStyle=p.c;
+      c.beginPath();c.arc(p.x,p.y,p.r*(.5+a),0,6.3);c.fill();c.shadowBlur=0;if(a<.01){p.x=Math.random()*W;p.y=Math.random()*H}}
+    if(Math.random()<cfg.s)shoots.push({x:Math.random()*W,y:Math.random()*H*.5,l:0});
+    shoots=shoots.filter(m=>{m.x+=14;m.y+=7;m.l++;c.globalAlpha=1-m.l/40;c.strokeStyle='#bfe3ff';c.lineWidth=2;c.beginPath();c.moveTo(m.x,m.y);c.lineTo(m.x-90,m.y-45);c.stroke();return m.l<40});
+    c.globalAlpha=1;requestAnimationFrame(loop)})();
+})();
+
+/* ===== Page switch with white flash + zoom + shake ===== */
+let busy=false;
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{
+  if(busy)return;busy=true;
+  const app=document.getElementById('app'),fl=document.getElementById('flash'),to=document.getElementById(b.dataset.go);
+  fl.classList.remove('out');app.classList.add('warp');document.body.classList.add('shake');
+  setTimeout(()=>{
+    app.classList.remove('warp');document.body.classList.remove('shake');
+    document.querySelector('.page.active').classList.remove('active');
+    to.classList.add('active');scrollTo(0,0);
+    fl.style.opacity=1;fl.classList.add('out');
+    setTimeout(()=>{fl.classList.remove('out');fl.style.opacity='';busy=false},700);
+  },520);
+}));
+
+/* ===== PC cursor: glowing blue/purple star + ring ===== */
+if(document.documentElement.classList.contains('fine')){
+  const dot=document.getElementById('dot'),halo=document.getElementById('halo');let mx=innerWidth/2,my=innerHeight/2,hx=mx,hy=my;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+  (function f(){hx+=(mx-hx)*.16;hy+=(my-hy)*.16;halo.style.left=hx+'px';halo.style.top=hy+'px';requestAnimationFrame(f)})();
+  document.addEventListener('mouseover',e=>halo.classList.toggle('big',!!e.target.closest('button,figure')));
+  addEventListener('mousedown',e=>burst(e.clientX,e.clientY,6));
+}
+
+/* ===== Touch: star burst + ripple at touch point ===== */
+function burst(x,y,n){
+  const r=document.createElement('div');r.className='rip';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),800);
+  for(let i=0;i<n;i++){const s=document.createElement('span'),a=i/n*6.283,d=50+Math.random()*50;
+    s.className='star';s.textContent='✦';s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),800)}
+}
+addEventListener('touchstart',e=>{for(const t of e.changedTouches)burst(t.clientX,t.clientY,TIER==='low'?8:12)},{passive:true});
+</script>
+</body>
+</html>
